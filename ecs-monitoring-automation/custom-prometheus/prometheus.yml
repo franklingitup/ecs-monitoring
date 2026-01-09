@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # DYNAMIC DISCOVERY: Scrape all containers in a specific namespace/service
+  # This requires your apps to be registered in AWS Cloud Map (Service Discovery)
+  - job_name: 'application-containers'
+    metrics_path: '/metrics'
+    dns_sd_configs:
+      - names:
+          - 'my-app-service.local' # Replace with your CloudMap service name
+        type: 'A'
+        port: 8080 # The port your application exposes metrics on
